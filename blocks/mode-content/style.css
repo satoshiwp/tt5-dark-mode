@@ -1,0 +1,35 @@
+/**
+ * TT5 Dark Mode — Mode-Content Block Styles (Frontend + Editor)
+ *
+ * Pure CSS visibility switching — no JavaScript needed on the frontend.
+ *
+ * Architecture:
+ * The inline <head> script always sets either .tt5-dark-mode or .tt5-light-mode
+ * on the <html> element before first paint. This CSS leverages those classes
+ * to show/hide mode-specific content with zero FOUC.
+ *
+ * @package TT5_Dark_Mode
+ * @since   2.0.0
+ */
+
+/* ─── Default: visible ─── */
+.tt5dm-mode-content {
+	/* No special styling — just a transparent wrapper */
+}
+
+/* ─── Hide dark-only content when light mode is active ─── */
+html.tt5-light-mode .tt5dm-mode-content--dark {
+	display: none !important;
+}
+
+/* ─── Hide light-only content when dark mode is active ─── */
+html.tt5-dark-mode .tt5dm-mode-content--light {
+	display: none !important;
+}
+
+/*
+ * Note: !important is intentionally used here.
+ * This is a functional visibility override that must take precedence
+ * over any layout-related display rules (flex, grid, block) that may
+ * be applied by block supports, themes, or user customizations.
+ */

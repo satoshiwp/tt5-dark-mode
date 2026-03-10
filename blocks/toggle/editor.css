@@ -1,0 +1,20 @@
+/**
+ * TT5 Dark Mode — Toggle Block Editor-Only Styles
+ *
+ * v3.2: <button> is the block root. The WordPress-generated class
+ * .wp-block-tt5-dark-mode-toggle is now on the button itself.
+ *
+ * @package TT5_Dark_Mode
+ * @since   2.0.0
+ */
+
+/* Disable pointer events on the preview button in the editor */
+.wp-block-tt5-dark-mode-toggle {
+	pointer-events: none;
+}
+
+/* Selection outline for the block (editor standard) */
+.wp-block-tt5-dark-mode-toggle.is-selected,
+.wp-block-tt5-dark-mode-toggle:focus-within {
+	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #007cba);
+}

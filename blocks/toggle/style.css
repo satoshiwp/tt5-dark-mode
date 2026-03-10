@@ -1,0 +1,142 @@
+/**
+ * TT5 Dark Mode & Customizer — Toggle Block Styles (Frontend + Editor)
+ *
+ * v4.0 architecture: <button> IS the block root element.
+ * No wrapper <div> — Gutenberg block supports (border, color, spacing,
+ * typography) apply directly to the button.
+ *
+ * Focus cascade: --tt5dm-focus-* (toggle-specific) → --tt5c-focus-* (global) → CSS default
+ *
+ * Developer escape hatch — override focus ring via CSS custom properties:
+ *   --tt5dm-focus-width:  2px        (toggle outline thickness)
+ *   --tt5dm-focus-color:  currentColor (toggle outline color)
+ *   --tt5dm-focus-offset: 2px        (toggle gap between edge and outline)
+ *   --tt5c-focus-width:   2px        (global — fallback for toggle)
+ *   --tt5c-focus-color:   accent-4   (global — fallback for toggle)
+ *   --tt5c-focus-offset:  2px        (global — fallback for toggle)
+ *
+ * @package TT5_Dark_Mode
+ * @since   3.0.0
+ * @since   1.0.0 Focus cascade to global --tt5c-* variables.
+ */
+
+/* ─── Base: <button> is the block root ─── */
+.tt5dm-block-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px;
+	border-width: 2px;
+	border-style: solid;
+	border-color: currentColor;
+	border-radius: var(--tt5dm-border-radius, 40px);
+	background: var(--wp--preset--color--base, #fff);
+	color: var(--wp--preset--color--contrast, #111);
+	font-family: inherit;
+	font-size: 0.875rem;
+	font-weight: inherit;
+	line-height: 1;
+	cursor: pointer;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.tt5dm-block-toggle:hover {
+	opacity: 0.75;
+}
+
+/* ─── Focus: specificity (0,2,1) beats theme.json :focus (0,2,0) ──
+ *
+ * Cascade: toggle-specific vars → global vars → hardcoded defaults.
+ * This ensures:
+ * 1. Toggle-specific overrides (--tt5dm-*) take highest priority
+ * 2. Global focus settings (--tt5c-*) apply as fallback
+ * 3. Sensible CSS defaults if nothing is configured
+ */
+button.tt5dm-block-toggle:focus,
+button.tt5dm-block-toggle:focus-visible {
+	outline: var(--tt5dm-focus-width, var(--tt5c-focus-width, 2px)) solid var(--tt5dm-focus-color, var(--tt5c-focus-color, currentColor));
+	outline-offset: var(--tt5dm-focus-offset, var(--tt5c-focus-offset, 2px));
+}
+
+/* ─── Icon ─── */
+.tt5dm-block-toggle__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.tt5dm-block-toggle__icon svg {
+	width: 100%;
+	height: 100%;
+}
+
+/* ─── Label ─── */
+.tt5dm-block-toggle__label {
+	white-space: nowrap;
+}
+
+/* ─── Variant: icon-only ─── */
+.tt5dm-block-toggle--icon-only {
+	padding: 5px;
+}
+
+.tt5dm-block-toggle--icon-only .tt5dm-block-toggle__label {
+	display: none;
+}
+
+/* ─── Variant: switch ─── */
+.tt5dm-block-toggle--switch {
+	gap: 10px;
+	padding: 5px 10px;
+}
+
+.tt5dm-block-toggle__switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.tt5dm-block-toggle__switch-track {
+	position: relative;
+	display: block;
+	width: 36px;
+	height: 20px;
+	background: var(--wp--preset--color--accent-6, rgba(128, 128, 128, 0.2));
+	border-radius: 10px;
+	transition: background-color 0.25s ease;
+}
+
+.tt5dm-block-toggle__switch-thumb {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 16px;
+	height: 16px;
+	background: var(--wp--preset--color--contrast, #111);
+	border-radius: 50%;
+	transition: transform 0.25s ease;
+}
+
+/* Active state: thumb slides right */
+.tt5dm-block-toggle--active .tt5dm-block-toggle__switch-track {
+	background: var(--wp--preset--color--accent-1, #786D0A);
+}
+
+.tt5dm-block-toggle--active .tt5dm-block-toggle__switch-thumb {
+	transform: translateX(16px);
+}
+
+/* ─── Responsive: pill → icon-only on small screens ─── */
+@media (max-width: 480px) {
+	.tt5dm-block-toggle--pill .tt5dm-block-toggle__label {
+		display: none;
+	}
+
+	.tt5dm-block-toggle--pill {
+		padding: 5px;
+	}
+}

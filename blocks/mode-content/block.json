@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tt5-dark-mode/mode-content",
+	"version": "1.0.0",
+	"title": "Mode-Aware Content",
+	"category": "tt5-dark-mode",
+	"icon": "image-filter",
+	"description": "Show different content for dark and light mode. Wrap content that should only appear in a specific mode.",
+	"keywords": [ "dark", "light", "conditional", "visible", "mode", "content" ],
+	"textDomain": "tt5-dark-mode",
+	"attributes": {
+		"visibleIn": {
+			"type": "string",
+			"enum": [ "dark", "light" ],
+			"default": "dark"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right", "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./edit.js",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

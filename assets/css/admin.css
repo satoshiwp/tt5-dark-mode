@@ -1,0 +1,136 @@
+/**
+ * TT5 Dark Mode & Customizer — Admin Settings Page Styles
+ *
+ * Zero-dependency CSS for the tabbed settings interface.
+ * Uses WordPress admin design conventions with minimal custom styling.
+ *
+ * @package TT5_Dark_Mode
+ * @since   1.0.0
+ */
+
+/* ─── Page wrapper ─── */
+.tt5c-wrap {
+	max-width: 900px;
+}
+
+/* ─── Tab panels ─── */
+.tt5c-tab-panel {
+	display: none;
+	padding: 1px 0 0;
+}
+
+.tt5c-tab-panel--active {
+	display: block;
+}
+
+/* ─── Color field: input + preview ─── */
+.tt5c-color-field-wrap {
+	max-width: 520px;
+}
+
+.tt5c-color-input-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.tt5c-color-preview {
+	display: inline-block;
+	width: 28px;
+	height: 28px;
+	border: 1px solid rgba(128, 128, 128, 0.4);
+	border-radius: 4px;
+	flex-shrink: 0;
+}
+
+/* ─── Color swatches ─── */
+.tt5c-swatch-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 6px;
+}
+
+.tt5c-swatch {
+	display: inline-block;
+	width: 24px;
+	height: 24px;
+	border: 1px solid rgba(128, 128, 128, 0.3);
+	border-radius: 4px;
+	cursor: pointer;
+	padding: 0;
+	transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.tt5c-swatch:hover {
+	transform: scale(1.2);
+	box-shadow: 0 0 0 2px #007cba;
+}
+
+.tt5c-swatch:focus {
+	outline: 2px solid #007cba;
+	outline-offset: 1px;
+}
+
+/* ─── Shadow preview ─── */
+.tt5c-shadow-field {
+	max-width: 600px;
+}
+
+.tt5c-shadow-preview {
+	width: 120px;
+	height: 48px;
+	margin-top: 8px;
+	background: #fff;
+	border-radius: 6px;
+	border: 1px solid #f0f0f1;
+}
+
+/* ─── Element override fields ─── */
+.tt5c-element-fields {
+	margin-top: 10px;
+	padding: 12px 16px;
+	background: #f9f9f9;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+}
+
+.tt5c-inline-field {
+	margin-bottom: 10px;
+}
+
+.tt5c-inline-field:last-child {
+	margin-bottom: 0;
+}
+
+.tt5c-inline-field > label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+/* ─── How It Works collapsible ─── */
+.tt5c-howto > summary {
+	cursor: pointer;
+	padding: 6px 0;
+}
+
+.tt5c-howto > summary:hover {
+	color: #007cba;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 782px) {
+	.tt5c-wrap .nav-tab-wrapper {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0;
+	}
+
+	.tt5c-wrap .nav-tab {
+		flex: 1 0 auto;
+		text-align: center;
+		font-size: 12px;
+		padding: 6px 8px;
+	}
+}
